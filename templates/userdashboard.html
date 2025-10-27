@@ -1,0 +1,107 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <title>Kerala Tourism Chatbot</title>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width" />
+
+  <!-- Use the static tag to link CSS files -->
+  <link href="{% static 'css/main.css' %}" rel="stylesheet">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:400,700,300">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/material-design-iconic-font/2.1.2/css/material-design-iconic-font.min.css">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Epilogue:wght@400&family=Finger+Paint&display=swap">
+</head>
+
+<body style="background-image: url('{% static 'img/kerala.jpg' %}'); background-size: cover;">
+
+  <div class="card" id="card" style="display: none; height: auto;">
+    <div id="header">
+      <h1>Xplora ChatBox 
+        <i class="close zmdi zmdi-close" onclick="toggleChat()"></i>
+      </h1>
+    </div>
+
+    <div id="chat-box">
+      <iframe
+        id="chat-content"
+        src="https://www.chatbase.co/chatbot-iframe/bEqWt-PGirfK1VsgFqTID"
+        sandbox="allow-scripts allow-same-origin allow-popups"
+        allow="microphone; camera">
+      </iframe>
+    </div>
+  </div>
+  <div>
+    <a href="{% url 'add_feedback' %}" 
+        style="display: inline-block; background-color: #ff5722; color: white; padding: 10px 20px; 
+               border-radius: 50px; text-decoration: none; font-size: 16px; font-weight: bold; 
+               transition: background 0.3s, transform 0.2s; box-shadow: 0px 4px 6px rgba(0,0,0,0.1);"
+        onmouseover="this.style.backgroundColor='#e64a19'; this.style.transform='scale(1.05)';"
+        onmouseout="this.style.backgroundColor='#ff5722'; this.style.transform='scale(1)';">
+        🌍 Feedback
+     </a>
+  </div>
+ 
+  <div class="main container" id="main">
+    <div class="heading-section">
+      <h1>Find your bliss in every corner of the globe....</h1>
+    </div>
+   
+    <div class="container-suggestion">
+      <div class="parent">
+        <div class="desc">
+          <!-- Additional content -->
+        </div>
+      </div>
+      <div style="position: absolute; top: 10px; right: 10px;">
+        <a href="{% url 'home' %}" 
+            style="display: inline-block; background-color: #ff5722; color: white; padding: 10px 20px; 
+                   border-radius: 50px; text-decoration: none; font-size: 16px; font-weight: bold; 
+                   transition: background 0.3s, transform 0.2s; box-shadow: 0px 4px 6px rgba(0,0,0,0.1);"
+            onmouseover="this.style.backgroundColor='#e64a19'; this.style.transform='scale(1.05)';"
+            onmouseout="this.style.backgroundColor='#ff5722'; this.style.transform='scale(1)';">
+            Back
+        </a>
+    </div>
+    
+
+      <div class="child" id="chatbot">
+        <button id="init" onclick="showChatBot()">START CHAT</button>
+      </div>
+      
+    </div>
+  </div>
+
+  <button class="button" onclick="showChatBot()">
+    <div class="circle"><i class="zmdi zmdi-comments zmdi-hc-3x"></i></div>
+  </button>
+  
+
+  <!-- Use the static tag to link JS files -->
+  <script src="{% static 'js/min.js' %}"></script>
+  <script src="{% static 'js/home.js' %}"></script>
+
+  <script>
+    function toggleChat() {
+      let card = document.getElementById("card");
+      card.style.display = "none";
+    }
+
+    function showChatBot() {
+      let card = document.getElementById("card");
+      card.style.display = "block";
+    }
+  </script>
+
+  <style>
+    #chat-content {
+      width: 100%;
+      height: 100%;
+      border: none;
+      border-radius: 10px;
+    }
+  </style>
+
+</body>
+</html>

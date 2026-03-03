@@ -209,6 +209,9 @@ else:
         pickle.dump(classifier, f)
 
 def userdashboard_view(request):
+    if 'user_id' not in request.session:
+        messages.error(request, "Please login first to access the dashboard.")
+        return redirect('login')
     return render(request, 'userdashboard.html')
 
 # views.py (in your app)

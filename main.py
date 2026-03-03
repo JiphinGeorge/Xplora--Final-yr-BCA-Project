@@ -1,11 +1,11 @@
 # from langdetect.lang_detect_exception import LangDetectException
-from flask import Flask, render_template, request, jsonify
-from nltk.stem.wordnet import WordNetLemmatizer
-from nltk.tokenize import RegexpTokenizer
-from nltk import pos_tag
+from flask import Flask, render_template, request, jsonify  # type: ignore
+from nltk.stem.wordnet import WordNetLemmatizer  # type: ignore
+from nltk.tokenize import RegexpTokenizer  # type: ignore
+from nltk import pos_tag  # type: ignore
 # from langdetect import detect
 import random
-import nltk
+import nltk  # type: ignore
 import os
 import pickle
 import csv
@@ -107,8 +107,8 @@ if os.path.exists('decision_tree_classifier.pkl'):
 else:
     random.shuffle(features_data)
     split_index = int(len(features_data) * 0.8)
-    training_data = features_data[:split_index]
-    test_data = features_data[split_index:]
+    training_data = features_data[:split_index]  # type: ignore
+    test_data = features_data[split_index:]  # type: ignore
     classifier = nltk.classify.DecisionTreeClassifier.train(training_data, entropy_cutoff=0.6, support_cutoff=6)
     with open('decision_tree_classifier.pkl', 'wb') as f:
         pickle.dump(classifier, f)
@@ -137,7 +137,7 @@ def get_response():
     response = response.replace('->', '-').replace("'", '').replace("â", '₹').replace("₹‚¹", '₹').replace("# x20b9;", '₹')
     response = response.split(', ')
     random.shuffle(response)
-    response = response[:4]  # Limit the number of responses to 4
+    response = response[:4]  # type: ignore  # Limit the number of responses to 4
 
     print('Responses:', response)
     return jsonify({'response': response})
